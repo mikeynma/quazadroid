@@ -34,7 +34,7 @@
 <main>
 <section class="banner">
   <div class="wrap">
-    <span class="badge badge-glow">Out now for the ZX Spectrum Next: version 1.0, free</span>
+    <span class="badge badge-glow">Out now for the ZX Spectrum Next: version 1.1, free</span>
     <h1><img class="logo" src="logo.png" width="586" height="120" alt="Quazadroid"></h1>
     <p class="tagline">Take over the machines</p>
   </div>
@@ -95,13 +95,13 @@
   <h2>Aboard the station</h2>
   <p class="sub">As a real Next draws them. Click a picture to see it bigger.</p>
   <figure class="video">
-    <video src="gameplay.mp4" poster="shots/title.png" width="640" height="512" autoplay muted loop playsinline controls preload="metadata" aria-label="Ten seconds of play: the drone plugs into a porter, wins the wiring puzzle and becomes the porter, then takes over a runner the same way"></video>
-    <figcaption>Ten seconds of play: plug into a porter, beat its wiring, become it, then do the same to a runner.</figcaption>
+    <video src="gameplay.mp4" poster="shots/title.png" width="640" height="512" autoplay muted loop playsinline controls preload="metadata" aria-label="Ten seconds of play: the drone plugs into a porter, wins the wiring puzzle and becomes the porter, then rides off in it"></video>
+    <figcaption>Ten seconds of play: plug into a porter, beat its wiring, become it and ride off.</figcaption>
   </figure>
   <div class="gallery">
-    <a class="shot" href="shots/title.png" data-caption="The title screen: the station, a gas giant and the stars."><img src="shots/title.png" width="640" height="512" loading="lazy" alt="The title screen: QUAZADROID in chrome letters, TAKE OVER THE MACHINES, over a painted space station in front of a striped gas giant"></a>
+    <a class="shot" href="shots/title.png" data-caption="The title screen: the station, a gas giant and the stars."><img src="shots/title.png" width="640" height="512" loading="lazy" alt="The title screen: QUAZADROID in chrome letters, TAKE OVER THE MACHINES in glowing amber lamps, over a painted space station in front of a striped gas giant, the switches painted on a steel plate below"></a>
     <a class="shot" href="shots/fight.png" data-caption="Under fire: a sentry keeps its distance and opens up on the drone, while the rooms beyond stay dark."><img src="shots/fight.png" width="640" height="512" loading="lazy" alt="The drone in a lit steel room, a red shot flying at it from a pink sentry across the room, the rooms around it dimmed, and the panel below"></a>
-    <a class="shot" href="shots/console.png" data-caption="A console: the deck's map, every robot on it, and you, blinking."><img src="shots/console.png" width="640" height="512" loading="lazy" alt="A station console showing the deck's map: grey walls, dark blue rooms, coloured dots for the robots"></a>
+    <a class="shot" href="shots/console.png" data-caption="A console: the deck's map, every robot on it, and you, blinking."><img src="shots/console.png" width="640" height="512" loading="lazy" alt="A station console showing the deck's map: pale walls, teal rooms, coloured dots for the robots, DECK 1 painted in yellow above"></a>
     <a class="shot" href="shots/files.png" data-caption="The robot files, as far as your rank allows."><img src="shots/files.png" width="640" height="512" loading="lazy" alt="A console's robot file: the red Overseer, big, with its armour, speed, weapon and a dry description"></a>
     <a class="shot" href="shots/puzzle.png" data-caption="Plugged into a sentry: turn the wires to reach its core before its signal does."><img src="shots/puzzle.png" width="640" height="512" loading="lazy" alt="The takeover puzzle: a grid of wire pieces on a metal board, the robot's red signal creeping along the top towards its core"></a>
     <a class="shot" href="shots/lift.png" data-caption="The lift: the station side-on, the decks you may reach lit, the rest locked."><img src="shots/lift.png" width="640" height="512" loading="lazy" alt="The station lift: six deck bars stacked down a shaft, the cyan car beside deck 3, decks 1 to 3 lit, the rest locked"></a>
@@ -115,7 +115,7 @@
       <p class="eyebrow">Download</p>
       <h2>Play it</h2>
       <p>It's free. One file, for a ZX Spectrum Next (any model, 1MB is enough) or an emulator. The whole game, from the top deck to the reactor.</p>
-      <p class="meta">Version <!--v-->v1.0, 21 December 2026, 560 KB<!--/v-->. <a href="#changes">What's new in it</a></p>
+      <p class="meta">Version <!--v-->v1.1, 21 December 2026, 560 KB<!--/v-->. <a href="#changes">What's new in it</a></p>
       <div class="actions"><a class="btn" href="quazadroid.nex" download>Download the .nex</a><a class="btn btn-ghost" href="https://mikeynma.itch.io/quazadroid">On itch.io</a></div>
     </div>
     <ol class="steps">
@@ -183,6 +183,83 @@
       <li><b>Robots follow the same rule.</b> A robot in a dark room isn't drawn, so the dark hides what's waiting.</li>
     </ul>
     <p class="meta">Checked in JNEXT and CSpect.</p>
+    <h3 id="lettering">Letters painted and lit</h3>
+    <p>Every word on the screen is something the station itself shows. What a thing <i>is</i> is painted on its steel in a stencil, as if sprayed on a bulkhead: ARMOUR, SCORE, DECK 5, the keys. What is <i>happening</i> lights up on its plasma displays: the robot you're in, your score, LOCKED, the robot files. Both alphabets were drawn for this game, a pixel at a time, in an 8 by 12 cell, with strokes two pixels wide. The stencil leaves a one-pixel bridge beside the left stroke, or top and bottom on round letters, and it has capitals only. The lamps have both cases, and cut their corners at 45 degrees.</p>
+    <a class="shot" href="made/lettering.png" data-caption="The title's switches, the panel and a robot file: paint on the steel, lamps behind the glass."><img src="made/lettering.png" width="640" height="332" loading="lazy" alt="The title's menu, the game's panel and a console's robot file: words like ARMOUR and SCORE in pale stencil paint on grey steel, and DRONE, the score and a robot's description in amber and cyan lamp letters with dark lines between their rows"></a>
+    <p>The letters are lit by row, at no cost in memory. A style is a font and twelve numbers, one for each row of a letter. Before a letter is drawn, <code>text_light</code> works out four shades of the ink from its RRRGGGBB bits (paler, itself, three quarters, half) and gives each row one. The paint takes the light from above: pale on top, darker at the foot. The lamps print every other row at half brightness, so you see the rows of lamps.</p>
+    <!--src src/layer2.asm l2_char text_light--><figure class="code"><figcaption><code>src/layer2.asm</code></figcaption><pre><code><span class="c">; Draw character A from the 8x12 font at (draw_x, draw_y) in text_ink on text_paper</span>
+<span class="c">; (paper TRANSPARENT = leave background), then move draw_x on 8. The letter is lit by</span>
+<span class="c">; row: text_rows holds each row's ink, made here from text_ink by the style's bands.</span>
+<span class="c">; Characters that would pass x = 320 aren't drawn. Clobbers AF, BC, DE, HL.</span>
+<span class="l">l2_char:</span>
+    ld hl, (draw_x)             <span class="c">; off the right edge: draw nothing, so a runaway</span>
+    ld bc, 320 - 8 + 1          <span class="c">; string can't write past the screen</span>
+    or a
+    sbc hl, bc
+    ret nc
+    push af
+    ld hl, (text_style)
+    ld c, (hl)                  <span class="c">; BC = its font</span>
+    inc hl
+    ld b, (hl)
+    inc hl
+    push bc
+    call text_light
+    call l2_map                 <span class="c">; DE = the letter's top left</span>
+    pop hl
+    pop af
+    sub 32                      <span class="c">; HL = its 12 rows</span>
+    push de
+    ld d, a
+    ld e, FONT_H
+    mul d, e
+    add hl, de
+    pop de
+    ld bc, text_rows
+    push bc
+    ld b, FONT_H
+<span class="l">.row:</span>
+    ld c, (hl)                  <span class="c">; C = the row's pixels</span>
+    inc hl
+    ex (sp), hl
+    ld a, (hl)                  <span class="c">; and its ink</span>
+    inc hl
+    ex (sp), hl
+    push hl
+    push de
+    ld h, a
+    ld a, (text_paper)
+    ld l, a
+    scf                         <span class="c">; a marker behind the eight pixels ends the row</span>
+    rl c
+<span class="l">.pixel:</span>
+    ld a, h
+    jr c, .put
+    ld a, l
+    cp TRANSPARENT
+    jr z, .next
+<span class="l">.put:</span>
+    ld (de), a
+<span class="l">.next:</span>
+    inc d
+    sla c
+    jr nz, .pixel
+    pop de
+    inc e
+    pop hl
+    djnz .row
+    pop hl
+    ld hl, (draw_x)
+    ld bc, 8
+    add hl, bc
+    ld (draw_x), hl
+    ret</code></pre></figure><!--/src-->
+    <ul>
+      <li><b>Row by row, not column by column.</b> Layer 2 at 320 by 256 is stored in columns, so the next pixel to the right is one <code>inc d</code> away. A whole row of a letter is drawn from one byte of the font, with a marker bit behind the eight pixels to end it, so there is no counter.</li>
+      <li><b>The same speed as before:</b> about 8,500 T a letter, by count, against about 8,400 for the old one-ink routine.</li>
+      <li><b>Plasma windows are one flat colour</b> (<code>$20</code>, no dither), so a changing number can be printed over itself on its own paper.</li>
+    </ul>
+    <p class="meta">Checked in JNEXT. Drawn and picked on 21 December 2026 from three candidates: the stencil, the lamps and an engraved label plate.</p>
   <details class="licence"><summary>The code here is yours to use (MIT licence)</summary><pre>MIT License
 
 Copyright (c) 2026 mikeynma
@@ -214,6 +291,8 @@ SOFTWARE.</pre><p>Only the code shown here. The game, its art, music, voice and 
     <article>
       <header><time datetime="2026-12-21">21 December 2026</time></header>
       <ul>
+        <li><b>Version 1.1: lettering of its own.</b> The game's words were in the same thin font as our other games. Now they're drawn for this one: stencilled paint on the station's steel for what things are, and glowing plasma lamps for what's happening. The title's switches have lamps, the puzzle's cursor is four lit corners, and the panel sits under hazard tape. <a href="#lettering">How it was done</a>.</li>
+        <li><b>The page</b> has its own letters too: headings in the stencil, the tagline in the lamps, and the text in Exo 2.</li>
         <li><b>Version 1.0: the whole game.</b> Six decks, eight kinds of robot, and the reactor at the bottom. Thank you, testers.</li>
         <li><b>High score:</b> a high score file cut short on the SD card is ignored now, instead of giving you a made-up score to beat.</li>
         <li>The title now shows the version as v1.0.</li>
@@ -294,8 +373,9 @@ SOFTWARE.</pre><p>Only the code shown here. The game, its art, music, voice and 
       <li class="done"><b>A new look</b><span>Painted Amiga-style art on every screen: lit robots, glowing decks, a circuit-board puzzle.</span></li>
       <li class="done"><b>Tuning</b><span>Played through from top to bottom.</span></li>
       <li class="done"><b>Version 1.0</b><span>The whole game, out now.</span></li>
+      <li class="done"><b>Its own lettering</b><span>Stencil paint and plasma lamps, drawn for the game: version 1.1.</span></li>
     </ol>
-    <p class="meta">Version 1.0 is out: <a href="#download">play it</a>.</p>
+    <p class="meta">Version 1.1 is out: <a href="#download">play it</a>.</p>
   </div>
 </section>
 </main>
