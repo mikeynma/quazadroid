@@ -169,3 +169,19 @@ code { font: 0.85em ui-monospace, monospace; background: var(--bg); border: 1px 
 .inlay p { margin: 0 0 10px; }
 .inlay-pic img { display: block; width: 100%; border: 1px solid var(--border); border-radius: 8px; }
 @media (max-width: 860px) { .download, .inlay { grid-template-columns: 1fr; padding: 24px; gap: 24px; } }
+
+/* "How this was made": the article, its code (coloured by scripts/site.py) and the licence */
+.made { max-width: 860px; }
+.made ul { padding-left: 20px; }
+.made li { margin-bottom: 8px; }
+.code { margin: 18px 0 22px; }
+.code figcaption { padding: 7px 14px; margin: 0; color: var(--muted); font-size: 0.82rem; text-align: left; background: var(--card-hi); border: 1px solid var(--border); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; }
+.code figcaption code { background: none; border: 0; padding: 0; color: var(--fg); }
+.code pre { margin: 0; padding: 14px 16px; max-height: 34em; overflow: auto; background: var(--card); border: 1px solid var(--border); border-radius: 0 0 var(--radius) var(--radius); font: 0.8rem/1.45 ui-monospace, monospace; color: var(--fg); tab-size: 8; }
+.code pre code { font: inherit; background: none; border: 0; padding: 0; }
+.code .c { color: var(--muted); }
+.code .l { color: var(--primary); }
+.licence { margin-top: 18px; color: var(--muted); font-size: 0.9rem; }
+.licence summary { cursor: pointer; }
+.licence pre { white-space: pre-wrap; font: 0.78rem/1.5 ui-monospace, monospace; }
+@media (max-width: 700px) { .code pre { padding: 12px; font-size: 0.72rem; } }
