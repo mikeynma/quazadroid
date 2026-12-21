@@ -185,3 +185,9 @@ code { font: 0.85em ui-monospace, monospace; background: var(--bg); border: 1px 
 .licence summary { cursor: pointer; }
 .licence pre { white-space: pre-wrap; font: 0.78rem/1.5 ui-monospace, monospace; }
 @media (max-width: 700px) { .code pre { padding: 12px; font-size: 0.72rem; } }
+
+/* the link back to the hub, above the header on every page */
+.hubbar { border-bottom: 1px solid var(--border); font-size: 0.875rem; line-height: 20px; }
+.hubbar a { display: inline-block; padding: 10px 0; color: var(--muted); text-decoration: none; }
+.hubbar a:hover { color: var(--fg); text-decoration: underline; }
+@media print { .hubbar { display: none; } }
